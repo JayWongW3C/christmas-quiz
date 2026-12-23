@@ -486,9 +486,18 @@ function renderFinal() {
       <div>${p.score.toLocaleString()}</div>
       <div class="block">${p.rank}</div>
     </div>` : '';
+  const ties = s.players.filter((p) => p.rank === 1);
+  const champ = !p1 ? '' : ties.length > 1
+    ? `It's a tie for 1st place between <b>${ties.map((p) => esc(p.name)).join(' and ')}</b>! 🎅`
+    : `Merry Christmas, <b>${esc(p1.name)}</b> – you are the Quiz Champion! 🎅`;
+  // Everyone after the top 3 is listed beside the podium (not below it), so it all fits on one screen.
+  const rest = s.players.slice(3);
+  const SHOW = 8;
   $main.innerHTML = `
-    <h1 class="title-big">🏆 Final Results 🏆</h1>
-    <div class="podium">${step(p2, 2, 'p2')}${step(p1, 1, 'p1')}${step(p3, 3, 'p3')}</div>
-    ${s.players.length > 3 ? boardHtml(s.players.slice(3), true, 9, 3) : ''}
-    ${p1 ? `<div style="font-size:1.3em">${s.players.filter((p) => p.rank === 1).length > 1 ? `It's a tie for 1st place between <b>${s.players.filter((p) => p.rank === 1).map((p) => esc(p.name)).join(' and ')}</b>! 🎅` : `Merry Christmas, <b>${esc(p1.name)}</b> – you are the Quiz Champion! 🎅`}</div>` : ''}`;
+    <h1 class="title-big final-title">🏆 Final Results 🏆</h1>
+    ${champ ? `<div class="final-champ">${champ}</div>` : ''}
+    <div class="final-row">
+      <div class="podium">${step(p2, 2, 'p2')}${step(p1, 1, 'p1')}${step(p3, 3, 'p3')}</div>
+      ${rest.length ? `<div class="final-rest">${boardHtml(rest, true, SHOW)}${rest.length > SHOW ? `<div class="final-more">+ ${rest.length - SHOW} more</div>` : ''}</div>` : ''}
+    </div>`;
 }

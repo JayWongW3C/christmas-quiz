@@ -532,3 +532,15 @@ body.player {
 .sheet-saved { font-size: .75em; opacity: .7; min-height: 1em; margin-top: -.3em; text-align: right; }
 .btn.back { background: rgba(255,255,255,.14); box-shadow: 0 6px 0 rgba(0,0,0,.35); font-size: .8em; padding-left: 1em; padding-right: 1em; }
 .btn.back[hidden] { display: none; }
+
+/* Final results: title, champion line, then podium with the rest of the table beside it */
+.final-title { font-size: 2.6em; }
+.final-champ { font-size: 1.25em; }
+.final-row { display: flex; align-items: flex-end; justify-content: center; gap: 4vw; width: 100%; }
+.final-row .podium .avatar { font-size: 2.4em; }
+.final-row .podium .p1 .block { height: 24vh; }
+.final-row .podium .p2 .block { height: 17vh; }
+.final-row .podium .p3 .block { height: 12vh; }
+.final-rest { width: min(460px, 34vw); }
+.final-rest .board { width: 100%; }
+.final-more { opacity: .7; font-size: .85em; margin-top: .2em; }
