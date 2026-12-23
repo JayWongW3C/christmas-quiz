@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Quiz – TV Screen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="host">
+  <div class="snow" id="snow"></div>
+  <div class="screen">
+    <div class="topbar">
+      <div id="topLeft"></div>
+      <div id="topRight"></div>
+    </div>
+    <div class="main" id="main">
+      <h1 class="title-big">Loading…</h1>
+    </div>
+    <div class="controls">
+      <span class="hint">Press <b>Space</b> to continue · <b>←</b> to go back</span>
+      <button class="mute" id="muteBtn" title="Sound on/off">🔊</button>
+      <button class="btn back" id="backBtn" title="Go back one step (Left arrow)" hidden>◀ Back</button>
+      <button class="btn green" id="nextBtn">Next</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>
